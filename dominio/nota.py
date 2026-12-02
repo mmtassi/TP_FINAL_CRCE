@@ -17,3 +17,4 @@ class Nota:
 
         if not self.texto or not self.texto.strip():
             raise OperacionAvisoInvalida("La nota tiene que tener texto")
+
