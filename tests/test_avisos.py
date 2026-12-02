@@ -8,10 +8,12 @@ from dominio.excepciones import OperacionAvisoInvalida
 from dominio.nota import Nota
 from dominio.descarte import Descarte
 
+@pytest.fixture
+def reportante():
+    return Reportante()
 
 @pytest.fixture
-def aviso():
-    reportante = Reportante("R001")
+def aviso(reportante):
     return Aviso(
         "Av. San Martín 150",
         TipoSituacion.INCENDIO,
@@ -22,13 +24,13 @@ def aviso():
 
 
 # 1. Un aviso recién registrado está pendiente, no tiene notas y no tiene descarte.
-def test_aviso_nuevo_comienza_pendiente_sin_notas_ni_descarte(aviso):
+def test_aviso_nuevo_comienza_pendiente_sin_notas_ni_descarte(aviso, reportante):
     assert aviso.estado == EstadoAviso.PENDIENTE
     assert aviso.ubicacion == "Av. San Martín 150"
     assert aviso.tipo_situacion == TipoSituacion.INCENDIO
     assert aviso.gravedad_estimada == Gravedad.ALTA
     assert aviso.descripcion == "Incendio en una vivienda"
-    assert aviso.reportante.identificador == "R001"
+    assert aviso.reportante.identificador == reportante.identificador
     assert aviso.fecha_registro == datetime(2026, 11, 17, 10, 0)
     assert aviso.notas == ()
     assert aviso.descarte is None
@@ -37,13 +39,13 @@ def test_aviso_nuevo_comienza_pendiente_sin_notas_ni_descarte(aviso):
 def test_aviso_rechaza_tipo_situacion_fuera_del_catalogo():
     with pytest.raises(OperacionAvisoInvalida):
         Aviso("Av. San Martín 150", "Tormenta", Gravedad.ALTA,
-            "Incidente", Reportante("R001"), datetime(2026, 11, 17, 10, 0))
+            "Incidente", Reportante(), datetime(2026, 11, 17, 10, 0))
 
 
 def test_aviso_rechaza_gravedad_fuera_del_catalogo():
     with pytest.raises(OperacionAvisoInvalida):
         Aviso("Av. San Martín 150", TipoSituacion.INCENDIO, "Urgente",
-            "Incidente", Reportante("R001"), datetime(2026, 11, 17, 10, 0))
+            "Incidente", Reportante(), datetime(2026, 11, 17, 10, 0))
 
 
 # 2. Se agrega una nota a un aviso pendiente y la nota conserva autor, fecha y hora.
@@ -85,7 +87,7 @@ def test_agregar_nota_no_modifica_datos_originales(aviso):
 
 
 
-def test_aviso_rechaza_modificacion_directa_de_datos_originales(aviso):
+def test_aviso_rechaza_modificacion_directa_de_datos_originales(aviso, reportante):
     with pytest.raises(AttributeError):
         aviso.ubicacion = "Otra dirección"
 
@@ -99,7 +101,7 @@ def test_aviso_rechaza_modificacion_directa_de_datos_originales(aviso):
         aviso.descripcion = "Otra descripción"
 
     with pytest.raises(AttributeError):
-        aviso.reportante = Reportante("R002")
+        aviso.reportante = Reportante()
 
     with pytest.raises(AttributeError):
         aviso.fecha_registro = datetime(2026, 11, 18, 10, 0)
@@ -108,7 +110,7 @@ def test_aviso_rechaza_modificacion_directa_de_datos_originales(aviso):
     assert aviso.tipo_situacion == TipoSituacion.INCENDIO
     assert aviso.gravedad_estimada == Gravedad.ALTA
     assert aviso.descripcion == "Incendio en una vivienda"
-    assert aviso.reportante.identificador == "R001"
+    assert aviso.reportante.identificador == reportante.identificador
     assert aviso.fecha_registro == datetime(2026, 11, 17, 10, 0)
 
 
@@ -187,7 +189,7 @@ def test_nota_rechaza_autor_que_no_es_reportante():
 
 def test_nota_rechaza_texto_vacio():
     fecha = datetime(2026, 11, 18, 10, 0)
-    reportante = Reportante("R001")
+    reportante = Reportante()
 
     with pytest.raises(OperacionAvisoInvalida):
         Nota("   ", reportante, fecha)
