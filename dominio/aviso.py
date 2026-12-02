@@ -2,7 +2,6 @@ from .enumeraciones import EstadoAviso, TipoSituacion, Gravedad
 from .nota import Nota
 from .descarte import Descarte
 from .excepciones import OperacionAvisoInvalida
-from .reportante import Reportante
 
 
 class Aviso:
@@ -81,3 +80,7 @@ class Aviso:
 
         self._descarte = Descarte(justificacion, fecha_hora)
         self._estado = EstadoAviso.DESCARTADO
+
+    def aceptar(self):
+        self._exigir_pendiente()
+        self._estado = EstadoAviso.ACEPTADO
