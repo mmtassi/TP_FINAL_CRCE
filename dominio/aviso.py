@@ -2,6 +2,7 @@ from .enumeraciones import EstadoAviso, TipoSituacion, Gravedad
 from .nota import Nota
 from .descarte import Descarte
 from .excepciones import OperacionAvisoInvalida
+from .reportante import Reportante
 
 
 class Aviso:
@@ -60,23 +61,23 @@ class Aviso:
 
     def _exigir_pendiente(self):
         if self._estado != EstadoAviso.PENDIENTE:
-            raise OperacionAvisoInvalida(
-                "El aviso no está pendiente"
-            )
+            raise OperacionAvisoInvalida("El aviso no está pendiente")
 
     def agregar_nota(self, texto, autor, fecha_hora):
         self._exigir_pendiente()
 
         nota = Nota(texto, autor, fecha_hora)
+
+        if nota.autor.identificador != self._reportante.identificador:
+            raise OperacionAvisoInvalida("Solo el reportante original puede agregar notas")
+
         self._notas.append(nota)
 
     def descartar(self, justificacion, fecha_hora):
         self._exigir_pendiente()
 
         if not justificacion or not justificacion.strip():
-            raise OperacionAvisoInvalida(
-                "La justificación no puede estar vacía"
-            )
+            raise OperacionAvisoInvalida("La justificación no puede estar vacía")
 
         self._descarte = Descarte(justificacion, fecha_hora)
         self._estado = EstadoAviso.DESCARTADO
