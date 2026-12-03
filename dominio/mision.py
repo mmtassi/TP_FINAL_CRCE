@@ -89,8 +89,10 @@ class Mision:
 
         if unidad is None:
             raise OperacionMisionInvalida(
-                "Debe indicar una Unidad"
+                "Debe indicar una unidad"
             )
+
+        unidad.comprometer(self)
 
         self._unidad_asignada = unidad
         self._estado = EstadoMision.ASIGNADA
@@ -103,14 +105,17 @@ class Mision:
 
         if nueva_unidad is None:
             raise OperacionMisionInvalida(
-                "Debe indicar una Unidad"
+                "Debe indicar una unidad"
             )
 
         if nueva_unidad is self._unidad_asignada:
             raise OperacionMisionInvalida(
-                "La Unidad ya está asignada"
+                "La unidad ya está asignada"
             )
 
+        nueva_unidad.comprometer(self)
+
+        self._unidad_asignada.liberar(self)
         self._unidad_asignada = nueva_unidad
 
     def rechazar(self):
@@ -119,6 +124,7 @@ class Mision:
                 "Solo se puede rechazar una misión asignada"
             )
 
+        self._unidad_asignada.liberar(self)
         self._unidad_asignada = None
         self._estado = EstadoMision.PENDIENTE_ASIGNACION
 
@@ -136,16 +142,20 @@ class Mision:
                 "Solo se puede finalizar una misión en curso"
             )
 
+        self._unidad_asignada.liberar(self)
         self._estado = EstadoMision.FINALIZADA
 
     def cancelar(self):
         if self._estado not in (
-            EstadoMision.PENDIENTE_ASIGNACION,
-            EstadoMision.ASIGNADA
+                EstadoMision.PENDIENTE_ASIGNACION,
+                EstadoMision.ASIGNADA
         ):
             raise OperacionMisionInvalida(
                 "La misión no puede cancelarse en su estado actual"
             )
 
+        if self._unidad_asignada is not None:
+            self._unidad_asignada.liberar(self)
+            self._unidad_asignada = None
+
         self._estado = EstadoMision.CANCELADA
-        self._unidad_asignada = None

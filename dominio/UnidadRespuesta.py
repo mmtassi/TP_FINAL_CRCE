@@ -189,9 +189,9 @@ class UnidadRespuesta:
                 "Debe indicar una misión"
             )
 
-        if not self.disponible:
+        if not self.puede_realizar(mision):
             raise OperacionUnidadInvalida(
-                "La unidad no está disponible"
+                "La unidad no está disponible o no cumple los requisitos de la misión"
             )
 
         self._mision_actual = mision
