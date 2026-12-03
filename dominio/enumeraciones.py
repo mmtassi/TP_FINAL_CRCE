@@ -44,3 +44,12 @@ class Competencia(Enum):
     EVACUACION = "Evacuación"
     RESCATE = "Rescate"
     PRIMEROS_AUXILIOS = "Primeros auxilios"
+
+class CategoriaVehiculo(Enum):
+    TRANSPORTE_PERSONAS = "Transporte de personas"
+    RESCATE = "Vehículo de rescate"
+    AMBULANCIA = "Ambulancia"
+
+class EstadoOperativo(Enum):
+    OPERATIVO = "Operativo"
+    FUERA_DE_SERVICIO = "Fuera de servicio"
