@@ -15,3 +15,6 @@ class OperacionPersonaInvalida(Exception):
 
 class OperacionVehiculoInvalida(Exception):
     pass
+
+class OperacionEquipoInvalida(Exception):
+    pass

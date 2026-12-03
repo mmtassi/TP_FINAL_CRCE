@@ -1,6 +1,5 @@
 from enum import Enum
 
-
 class EstadoAviso(Enum):
     PENDIENTE = "Pendiente"
     ACEPTADO = "Aceptado"
@@ -53,3 +52,7 @@ class CategoriaVehiculo(Enum):
 class EstadoOperativo(Enum):
     OPERATIVO = "Operativo"
     FUERA_DE_SERVICIO = "Fuera de servicio"
+
+class CategoriaEquipo(Enum):
+    RESCATE = "Equipo de rescate"
+    SANITARIO = "Equipo sanitario"
