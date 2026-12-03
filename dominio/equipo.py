@@ -49,3 +49,29 @@ class Equipo:
 
     def _generar_identificador(self):
         return f"E-{uuid4().hex[:3].upper()}"
+
+    def vincular_unidad(self, unidad):
+        if unidad is None:
+            raise OperacionEquipoInvalida(
+                "Debe indicar una unidad"
+            )
+
+        if self._unidad is not None:
+            raise OperacionEquipoInvalida(
+                "El equipo ya pertenece a una unidad"
+            )
+
+        self._unidad = unidad
+
+    def desvincular_unidad(self):
+        if self._unidad is None:
+            raise OperacionEquipoInvalida(
+                "El equipo no pertenece a ninguna unidad"
+            )
+
+        if self._unidad.mision_actual is not None:
+            raise OperacionEquipoInvalida(
+                "El equipo está comprometido en una misión"
+            )
+
+        self._unidad = None

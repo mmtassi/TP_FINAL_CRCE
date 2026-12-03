@@ -18,3 +18,6 @@ class OperacionVehiculoInvalida(Exception):
 
 class OperacionEquipoInvalida(Exception):
     pass
+
+class OperacionBaseInvalida(Exception):
+    pass

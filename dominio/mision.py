@@ -1,12 +1,14 @@
 
 from datetime import datetime
 
-from .enumeraciones import EstadoMision, PrioridadMision
+from .enumeraciones import EstadoMision, PrioridadMision, TipoMision
 from .excepciones import OperacionMisionInvalida
 
 
 class Mision:
-    def __init__(self, descripcion, prioridad, fecha_creacion):
+    def __init__(self, descripcion, prioridad, fecha_creacion,
+                 tipo_mision, cantidad_evacuados=None):
+
         if not descripcion or not descripcion.strip():
             raise OperacionMisionInvalida(
                 "La descripción no puede estar vacía"
@@ -17,14 +19,27 @@ class Mision:
                 "La fecha de creación no es válida"
             )
 
-        if prioridad not in list(PrioridadMision):
+        if tipo_mision not in list(TipoMision):
             raise OperacionMisionInvalida(
-                "La prioridad de la misión no es válida"
+                "El tipo de misión no es válido"
+            )
+
+        if tipo_mision == TipoMision.EVACUACION:
+            if type(cantidad_evacuados) is not int or cantidad_evacuados <= 0:
+                raise OperacionMisionInvalida(
+                    "La cantidad de evacuados debe ser un entero positivo"
+                )
+
+        elif cantidad_evacuados is not None:
+            raise OperacionMisionInvalida(
+                "Solo las misiones de evacuación requieren cantidad de evacuados"
             )
 
         self._descripcion = descripcion
         self._prioridad = prioridad
         self._fecha_creacion = fecha_creacion
+        self._tipo_mision = tipo_mision
+        self._cantidad_evacuados = cantidad_evacuados
         self._estado = EstadoMision.PENDIENTE_ASIGNACION
         self._unidad_asignada = None
         self._novedades = []
@@ -57,6 +72,14 @@ class Mision:
     @property
     def historial_asignaciones(self):
         return tuple(self._historial_asignaciones)
+
+    @property
+    def tipo_mision(self):
+        return self._tipo_mision
+
+    @property
+    def cantidad_evacuados(self):
+        return self._cantidad_evacuados
 
     def asignar_unidad(self, unidad):
         if self._estado != EstadoMision.PENDIENTE_ASIGNACION:

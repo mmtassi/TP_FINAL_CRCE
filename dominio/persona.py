@@ -63,3 +63,29 @@ class Persona:
             )
 
         self._competencias.append(competencia)
+
+    def vincular_unidad(self, unidad):
+        if unidad is None:
+            raise OperacionPersonaInvalida(
+                "Debe indicar una unidad"
+            )
+
+        if self._unidad is not None:
+            raise OperacionPersonaInvalida(
+                "La persona ya pertenece a una unidad"
+            )
+
+        self._unidad = unidad
+
+    def desvincular_unidad(self):
+        if self._unidad is None:
+            raise OperacionPersonaInvalida(
+                "La persona no pertenece a ninguna unidad"
+            )
+
+        if self._unidad.mision_actual is not None:
+            raise OperacionPersonaInvalida(
+                "La persona está comprometida en una misión"
+            )
+
+        self._unidad = None

@@ -63,3 +63,29 @@ class Vehiculo:
 
     def _generar_identificador(self):
         return f"V-{uuid4().hex[:3].upper()}"
+
+    def vincular_unidad(self, unidad):
+        if unidad is None:
+            raise OperacionVehiculoInvalida(
+                "Debe indicar una unidad"
+            )
+
+        if self._unidad is not None:
+            raise OperacionVehiculoInvalida(
+                "El vehículo ya pertenece a una unidad"
+            )
+
+        self._unidad = unidad
+
+    def desvincular_unidad(self):
+        if self._unidad is None:
+            raise OperacionVehiculoInvalida(
+                "El vehículo no pertenece a ninguna unidad"
+            )
+
+        if self._unidad.mision_actual is not None:
+            raise OperacionVehiculoInvalida(
+                "El vehículo está comprometido en una misión"
+            )
+
+        self._unidad = None

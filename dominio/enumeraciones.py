@@ -56,3 +56,8 @@ class EstadoOperativo(Enum):
 class CategoriaEquipo(Enum):
     RESCATE = "Equipo de rescate"
     SANITARIO = "Equipo sanitario"
+
+class TipoMision(Enum):
+    EVACUACION = "Evacuación"
+    RESCATE = "Rescate"
+    ASISTENCIA_SANITARIA = "Asistencia sanitaria"
