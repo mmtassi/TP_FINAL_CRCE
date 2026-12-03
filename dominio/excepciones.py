@@ -3,3 +3,6 @@ class OperacionAvisoInvalida(Exception):
 
 class OperacionEmergenciaInvalida(Exception):
     pass
+
+class OperacionMisionInvalida(Exception):
+    pass

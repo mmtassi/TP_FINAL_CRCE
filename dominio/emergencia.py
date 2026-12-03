@@ -44,3 +44,11 @@ class Emergencia:
     @property
     def misiones(self):
         return tuple(self._misiones)
+
+    def _exigir_abierta(self):
+        if self._estado_emergencia != EstadoEmergencia.ABIERTA:
+            raise OperacionEmergenciaInvalida("La emergencia no está abierta")
+
+    def cerrar(self):
+        self._exigir_abierta()
+        self._estado_emergencia = EstadoEmergencia.CERRADA

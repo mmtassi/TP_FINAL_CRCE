@@ -21,3 +21,15 @@ class Gravedad(Enum):
 class EstadoEmergencia(Enum):
     ABIERTA = "Abierta"
     CERRADA = "Cerrada"
+
+class EstadoMision(Enum):
+    PENDIENTE_ASIGNACION = "Pendiente de asignación"
+    ASIGNADA = "Asignada"
+    EN_CURSO = "En curso"
+    FINALIZADA = "Finalizada"
+    CANCELADA = "Cancelada"
+
+class PrioridadMision(Enum):
+    BAJA = "Baja"
+    MEDIA = "Media"
+    ALTA = "Alta"
