@@ -33,3 +33,14 @@ class PrioridadMision(Enum):
     BAJA = "Baja"
     MEDIA = "Media"
     ALTA = "Alta"
+
+class CondicionServicio(Enum):
+    OPERATIVA = "Operativa"
+    MANTENIMIENTO = "Mantenimiento"
+    FUERA_DE_SERVICIO = "Fuera de servicio"
+
+class Competencia(Enum):
+    CONDUCCION = "Conducción"
+    EVACUACION = "Evacuación"
+    RESCATE = "Rescate"
+    PRIMEROS_AUXILIOS = "Primeros auxilios"

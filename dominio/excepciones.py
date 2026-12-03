@@ -6,3 +6,9 @@ class OperacionEmergenciaInvalida(Exception):
 
 class OperacionMisionInvalida(Exception):
     pass
+
+class OperacionUnidadInvalida(Exception):
+    pass
+
+class OperacionPersonaInvalida(Exception):
+    pass
