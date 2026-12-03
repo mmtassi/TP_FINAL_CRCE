@@ -17,3 +17,7 @@ class Gravedad(Enum):
     BAJA = "Baja"
     MEDIA = "Media"
     ALTA = "Alta"
+
+class EstadoEmergencia(Enum):
+    ABIERTA = "Abierta"
+    CERRADA = "Cerrada"
